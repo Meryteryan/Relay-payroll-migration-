@@ -2,6 +2,10 @@
 
 **Date:** December 22, 2026. **Decision:** Recommend a narrow, provider-neutral payroll export preflight (Unfamiliar Report → Confirmed Mapping → Reconciled Review File), pending Phase 1 scope review.
 
+## Deep-dive revision (December 22, 2026)
+
+Read the [follow-up report](phase-1-deep-dive.md). Public documentation confirms AI migration with human review (Intuit), AI mapping plus validation and error reporting (Integrate.io), and automated payroll variance review (Dayforce). This materially weakens a novelty claim for the original MVP. Keep the narrow synthetic experiment, but test payroll-specific semantic abstention and independent employee-level plus aggregate reconciliation against a strong deterministic baseline. No readiness status on aggregate controls alone; missing/mismatched keyed controls are blockers. Priorities below are research judgments, not measured effort or market gaps. The follow-up test design supersedes earlier acceptance assumptions where they differ.
+
 ## What evidence says
 
 1. Format specificity and manual corrections exist: the [Gusto transfer guide](https://support.gusto.com/article/241107121237530/payroll-transfer-automation-for-admins-and-gusto-pro-accountants) describes supported report pairs, invalid input failures, tax discrepancy review and unmatched source tax line items. It also advertises an average saved time per employee; Relay has not verified that claim.

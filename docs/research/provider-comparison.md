@@ -8,6 +8,10 @@ Payroll migration is already partially automated. Several providers publicly des
 
 The research opportunity is narrower: determine whether an independent, review-first tool can reduce the time to understand unfamiliar export schemas and resolve data discrepancies before import. Public evidence supports the existence of such friction; it does not prove a universal product gap or quantify provider labor.
 
+## Follow-up: existing AI migration and validation competitors
+
+See the [Phase 1 deep dive](phase-1-deep-dive.md#3-can-ai-assisted-mapping-outperform-traditional-rules). Intuit publicly documents AI-assisted transfer followed by expert/customer review; Integrate.io advertises HCM mapping, deterministic validation and exception reports; Dayforce documents automated employee/company payroll comparisons. These capabilities overlap substantially with the initial Relay proposal. We cannot claim the market is unserved or that competitors lack independent reconciliation. Gusto's report summary table and detailed format instructions differ in places; verify requirements directly for specific supported imports.
+
 ## Five-provider comparison
 
 | Provider and product scope | Customer inputs / work | Provider-managed or assisted steps | Advertised duration (not measured by Relay) | Migration automation and limitations |

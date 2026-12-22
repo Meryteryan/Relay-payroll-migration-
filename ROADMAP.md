@@ -2,7 +2,7 @@
 
 **Goal:** Determine whether AI-assisted field mapping and deterministic validation can reduce the effort of payroll migration without compromising correctness or human oversight.
 
-**Current focus:** Phase 1 — public-source research documented; scope review pending. The [bottleneck analysis](docs/research/bottleneck-prioritization.md) recommends a provider-neutral payroll export preflight: reviewable schema mapping, independent controls and human-verified exception handling. The original offline prototype and eight tests remain our baseline; no provider capabilities or labor savings have been independently verified.
+**Current focus:** Phase 1 — public-source research documented; scope review pending. The [bottleneck analysis](docs/research/bottleneck-prioritization.md) recommends a provider-neutral payroll export preflight: reviewable schema mapping, independent controls and human-verified exception handling. The [Phase 1 deep dive](docs/research/phase-1-deep-dive.md) documents substantial competitive overlap, limitations of published labor figures, critical exception classes, and a proposed manual/rules/hybrid benchmark. Scope remains subject to approval; no unmet market or payroll-specific AI advantage is established. The original offline prototype and eight tests remain our baseline; no provider performance or labor savings have been independently verified.
 
 ## Phase tracker
 
@@ -39,7 +39,7 @@ Timing is a proposed sequence, not a commitment. The [Issues tracker](https://gi
 
 - Correct mappings against human-labeled synthetic examples, including appropriate abstentions.
 - High recall of supported seeded errors and low false alarms.
-- Exact reconciliation with independently supplied controls; incomplete or mismatched critical controls must block export.
+- Exact employee-keyed and aggregate reconciliation with independently supplied controls; absent or mismatched critical controls must block export. Aggregate matches alone must not imply readiness.
 - Documented human review effort and elapsed time including corrections.
 - Evidence-backed business case; only claims supported by measurements are presented as measured, not forecasted.
 

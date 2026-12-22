@@ -4,11 +4,13 @@
 
 ## Work products
 
+- [Phase 1 deep dive: effort, difficult exceptions, AI vs rules](phase-1-deep-dive.md) — quantitative evidence with limitations, competitor overlap, explicit exception tests, and proposed benchmark design
+
 - [Provider comparison](provider-comparison.md) — comparator matrix with direct source links and access dates
 - [Migration workflow](migration-workflow.md) — stage-by-stage map, actors, inputs, outputs, dependencies, human gates
 - [Bottleneck prioritization and MVP](bottleneck-prioritization.md) — hypotheses, evidence strength, relative feasibility and recommended MVP
 
-**Desk research complete (December 22, 2026); scope review pending.** The linked documents contain the first public-source research findings, a synthesized workflow, and a proposed narrow MVP. Evidence gaps and specialist interview questions remain explicit.
+**Desk research expanded (December 22, 2026); revised scope review pending.** Provider-specific AI migration and generic AI mapping/validation products already exist; the revised hypothesis is a measured payroll-specific preflight advantage, not a verified market gap. The linked documents contain the first public-source research findings, a synthesized workflow, and a proposed narrow MVP. Evidence gaps and specialist interview questions remain explicit.
 
 ## Source note template
 
