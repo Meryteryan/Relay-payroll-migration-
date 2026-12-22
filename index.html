@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay — Payroll Migration Lab</title>
+<style>
+:root{--bg:#f4f6f8;--ink:#172728;--muted:#607071;--line:#dce3e3;--green:#13634e;--deep:#15362e;--light:#e4f1eb;--white:#fff;--red:#9b382c;--amber:#8b5815}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #77bd9e;outline-offset:2px}
+header{background:var(--deep);color:white;padding:26px clamp(18px,4vw,56px) 32px}header .top{display:flex;justify-content:space-between;align-items:center;gap:16px}.wordmark{font-size:20px;font-weight:730;letter-spacing:.03em}.wordmark span{color:#addec6}header h1{font-size:clamp(28px,4vw,40px);margin:25px 0 6px;letter-spacing:-.045em;line-height:1.15}header p{margin:0;color:#c3d9cf;max-width:820px}.badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:650;background:#315748;color:#d9f2e5;white-space:nowrap}
+main{max-width:1240px;margin:auto;padding:24px 24px 56px}.notice{border:1px solid #cadece;background:#edf6ef;padding:13px 16px;border-radius:9px;margin-bottom:23px;font-size:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.step{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:#fff;padding:13px;border-radius:9px;font-weight:620}.bubble{display:grid;place-items:center;background:var(--light);border-radius:50%;width:30px;height:30px;color:var(--green);font-size:13px;flex:none}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:22px;min-width:0}.wide{grid-column:1/-1}h2{margin:0 0 5px;font-size:21px;letter-spacing:-.025em}h3{font-size:16px;margin:20px 0 7px}p{margin:8px 0}.sub{color:var(--muted);font-size:14px;margin:0 0 17px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button,.download{border:1px solid var(--line);border-radius:7px;padding:10px 13px;background:white;color:var(--ink);font-weight:620;text-decoration:none;font-size:14px}button.primary{background:var(--green);color:white;border-color:var(--green)}button:hover:not(:disabled){filter:brightness(.96)}.file{display:block;border:1px dashed #aabeb6;border-radius:8px;padding:12px;width:100%;margin:13px 0;color:var(--muted);font-size:13px;background:#f8faf9}label{display:block;font-weight:625;font-size:13px;margin:12px 0 5px}input:not([type=file]),select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);min-width:0}textarea{resize:vertical;min-height:100px;font-family:ui-monospace,Consolas,monospace;font-size:12px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:13px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;background:#f1f5f3;color:var(--muted);font-size:12px;letter-spacing:.025em;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td select{min-width:140px;font-size:13px;padding:7px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.error{color:var(--red);font-weight:600}.mapping-note{font-size:12px;color:var(--muted);padding:9px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.metric{background:#f6f9f7;border:1px solid var(--line);padding:15px;border-radius:9px}.metric strong{font-size:24px;letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.banner{padding:13px 15px;border-radius:8px;background:#f9eee3;border:1px solid #efd7ba;color:var(--amber);font-weight:640;margin:13px 0}.banner.good{background:var(--light);border-color:#cae0d2;color:var(--green)}.sev{border-radius:5px;padding:3px 7px;font-weight:650;font-size:11px;white-space:nowrap}.block{background:#fae9e5;color:var(--red)}.review{background:#fbf1d9;color:var(--amber)}details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:650;cursor:pointer}a{color:var(--green)}footer{margin:25px 0;color:var(--muted);font-size:12px}.checklist{margin:10px 0 0;padding-left:20px}.checklist li{margin:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;border:1px solid var(--line);background:#f4f7f5;border-radius:7px;padding:12px}#results[hidden]{display:none}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:20px 14px 40px}.panel{padding:17px}}@media(max-width:400px){.controls{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="wordmark">relay<span>.</span></div><span class="badge">Independent prototype</span></div><h1>Payroll migration lab</h1><p>Map a legacy payroll export into a common schema, reconcile year-to-date balances, and prepare a human review queue.</p></header>
+<main>
+<div class="notice"><strong>Synthetic data only.</strong> This offline demo uses invented exports and an illustrative target schema. It does not connect to any payroll system, file taxes, move funds, or certify readiness for production. No uploads leave this page.</div>
+<div class="steps"><div class="step"><span class="bubble">1</span> Load source export</div><div class="step"><span class="bubble">2</span> Confirm mapping</div><div class="step"><span class="bubble">3</span> Validate &amp; reconcile</div></div>
+<div class="workspace">
+<section class="panel">
+<h2>Source data</h2><p class="sub">Try one of the sample exports or select your own invented CSV. The data should contain one employee's year-to-date totals per row.</p>
+<div class="actions"><button class="primary" id="loadIssues">Load exception sample</button><button id="loadClean">Load clean sample</button><button id="loadChallenge">Load AI mapping challenge</button></div>
+<label for="file">Choose synthetic CSV</label><input class="file" type="file" id="file" accept=".csv,text/csv">
+<p id="sourceStatus" class="status" aria-live="polite"></p>
+<div class="table-wrap"><table id="preview"></table></div>
+<h3>Independent source control totals</h3><p class="small">These must come from a separate source report in a real workflow. For the demo, the sample controls are prefilled. Do not derive controls from the same CSV.</p>
+<div class="controls">
+<div><label for="expectedCount">Employee count</label><input id="expectedCount" type="number" min="0" step="1" placeholder="Required"></div>
+<div><label for="expectedGross">YTD gross ($)</label><input id="expectedGross" type="text" inputmode="decimal" placeholder="Required"></div>
+<div><label for="expectedTax">YTD employee tax ($)</label><input id="expectedTax" type="text" inputmode="decimal" placeholder="Required"></div>
+<div><label for="expectedDed">YTD deductions ($)</label><input id="expectedDed" type="text" inputmode="decimal" placeholder="Required"></div>
+<div><label for="expectedNet">YTD net ($)</label><input id="expectedNet" type="text" inputmode="decimal" placeholder="Required"></div>
+<div><label for="period">Control as-of date</label><input id="period" type="date"></div>
+</div>
+</section>
+<section class="panel">
+<h2>Field mapping</h2><p class="sub">Known aliases are suggested locally. Confirm each mapping or ask an actual AI model to propose mappings for unfamiliar headers.</p>
+<div class="table-wrap"><table><thead><tr><th>Target field</th><th>Source column</th><th>Basis</th></tr></thead><tbody id="mapping"></tbody></table></div>
+<p class="mapping-note">Blank or conflicting mappings are blocked. A mapped column never proves that its definition or payroll period is correct.</p>
+<details><summary>AI-assisted mapping (optional)</summary><p class="small">Copy a prompt containing only synthetic column names and field definitions into ChatGPT. Paste the JSON mapping it returns below, then inspect the suggestions. The offline app does not call a model.</p>
+<div class="actions"><button id="copyPrompt">Copy AI mapping prompt</button><button id="openPrompt">Show prompt</button></div><pre id="prompt" hidden></pre>
+<label for="aiJSON">Paste model JSON</label><textarea id="aiJSON" placeholder='{"mapping":{"employee_id":"Worker ID", ...},"notes":[]}'></textarea><button id="applyAI">Apply model suggestions</button><p id="aiStatus" class="status" aria-live="polite"></p></details>
+<label style="display:flex;gap:8px;align-items:start;font-weight:500"><input id="confirmed" type="checkbox" style="margin-top:5px"> I have reviewed the column meanings, units, period and mapping.</label>
+<button class="primary" id="validate" style="width:100%;margin-top:12px">Run validation</button>
+<p id="validationStatus" class="status" aria-live="polite"></p>
+</section>
+<section class="panel wide" id="results" hidden>
+<h2>Migration assessment</h2><p class="sub">File-level evidence and exceptions for a migration specialist. A successful run is not a production approval.</p>
+<div id="banner" class="banner"></div>
+<div id="metrics" class="metrics"></div>
+<h3>Control reconciliation</h3><div class="table-wrap"><table id="controlTable"></table></div>
+<h3>Exception queue</h3><div class="table-wrap"><table id="issueTable"></table></div>
+<h3>Before any live migration</h3><ul class="checklist"><li>Obtain authorized exports, verify identities and complete employee records.</li><li>Reconcile detailed payroll history, tax liabilities, wage bases, tax filings, adjustments and benefits.</li><li>Confirm provider handoff responsibilities, pay calendar, cutover dates and authorizations.</li><li>Verify a parallel payroll with a specialist and obtain sign-off. No automated go-live.</li></ul>
+<div class="actions" style="margin-top:19px"><button class="primary" id="downloadReport">Download assessment JSON</button><button id="downloadMapped">Download normalized CSV</button></div><p class="small" id="downloadHint"></p>
+</section>
+<section class="panel wide">
+<h2>What this experiment tests</h2><p class="sub">Hypothesis: mapping and checking exports can be accelerated without shifting error risk to customers.</p>
+<div class="controls"><div><h3>How to measure</h3><ul class="checklist"><li>Compare mapping time manually versus AI-assisted.</li><li>Measure correct mappings and abstentions against a human-labeled reference.</li><li>Count seeded errors detected, false alarms, and remaining specialist review time.</li><li>Test differently formatted synthetic exports, including cases with missing fields.</li></ul></div><div><h3>Where the AI stops</h3><ul class="checklist"><li>AI suggests mapping; a human reviews every meaning.</li><li>Code checks data and counters; the model never invents values.</li><li>Uncertain or inconsistent data goes to a human.</li><li>No production schema, API or portal integration is assumed.</li></ul></div></div>
+</section>
+</div>
+<footer>Independent research prototype. Public context: <a href="https://www.warp.co/migration-guide" target="_blank" rel="noreferrer">Warp migration guide</a> · <a href="https://support.gusto.com/article/250327190420853/Payroll-tax-responsibilities-when-switching-to-Gusto" target="_blank" rel="noreferrer">Gusto switching guide</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/outsourcing-payroll-and-third-party-payers" target="_blank" rel="noreferrer">IRS payroll outsourcing</a>. No association with any provider.</footer>
+</main>
+<script>
+const FIELDS=[
+ {k:'employee_id',label:'Employee ID',def:'Stable unique identifier, not name or SSN',aliases:['employee id','employee_id','worker id','worker number','staff id','emp id']},
+ {k:'employment_status',label:'Employment status',def:'Active or terminated in this demo',aliases:['employment status','employment_status','worker status','employee status','status']},
+ {k:'work_state',label:'Work state',def:'US work jurisdiction (two-letter state code); not residence',aliases:['work state','work_state','work jurisdiction','work location state']},
+ {k:'pay_frequency',label:'Pay frequency',def:'Weekly, biweekly, semimonthly, or monthly',aliases:['pay frequency','pay_frequency','pay cycle','pay schedule']},
+ {k:'ytd_gross',label:'YTD gross',def:'Year-to-date gross wages in USD, before employee tax and deductions',aliases:['ytd gross','ytd_gross','gross ytd','year to date gross','gross wages ytd','ytd gross pay']},
+ {k:'ytd_employee_tax',label:'YTD employee tax',def:'Year-to-date total employee taxes withheld, excluding employer taxes',aliases:['ytd employee tax','ytd_employee_tax','employee tax ytd','employee taxes ytd','ytd tax withheld','ytd employee taxes']},
+ {k:'ytd_deductions',label:'YTD deductions',def:'Year-to-date employee deductions other than employee taxes',aliases:['ytd deductions','ytd_deductions','deductions ytd','employee deductions ytd','ytd employee deductions']},
+ {k:'ytd_net',label:'YTD net',def:'Year-to-date net pay in USD after employee taxes and deductions',aliases:['ytd net','ytd_net','net ytd','net pay ytd','ytd net pay']}
+];
+const MONEY=FIELDS.slice(4).map(x=>x.k), STATES=new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
+const CTRL={employee_count:'expectedCount',ytd_gross:'expectedGross',ytd_employee_tax:'expectedTax',ytd_deductions:'expectedDed',ytd_net:'expectedNet'};
+const CLEAN='Worker ID,Worker Status,Work Jurisdiction,Pay Cycle,Gross Wages YTD,Employee Taxes YTD,Deductions YTD,Net Pay YTD\nA101,Active,CA,Biweekly,42000,10000,2000,30000\nA102,Active,NY,Biweekly,36000,9000,1500,25500\nA103,Terminated,TX,Monthly,18000,4000,500,13500\nA104,Active,WA,Semimonthly,27000,6000,1000,20000\nA105,Active,CA,Weekly,12000,3000,500,8500\nA106,Active,MA,Biweekly,31000,7000,1800,22200';
+const CHALLENGE=CLEAN.replace(CLEAN.split('\n')[0],'Personnel record key,Employment lifecycle status,US worksite postal state,Pay interval,Cumulative gross wages YTD USD,Cumulative employee tax withheld YTD USD,Cumulative non-tax employee deductions YTD USD,Cumulative take-home pay YTD USD');
+const ISSUES=CLEAN.replace('A103,Terminated,TX','A102,Terminated,TX').replace('A104,Active,WA','A104,Active,').replace('18000,4000,500,13500','18000,4000,500,13000').replace('31000,7000,1800,22200','31000,7000,,22200');
+const SAMPLECTRL={employee_count:'6',ytd_gross:'166000',ytd_employee_tax:'39000',ytd_deductions:'7300',ytd_net:'119700'};
+const $=id=>document.getElementById(id);let data=null,mapping={},basis={},last=null;
+function norm(v){return String(v).toLowerCase().trim().replace(/[\s_-]+/g,' ')}
+function parseCSV(raw){
+ raw=raw.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',quoted=false,closed=false;
+ for(let i=0;i<raw.length;i++){let c=raw[i];if(quoted){if(c==='"'){if(raw[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}else cell+=c;continue}
+ if(c==='"'){if(cell!==''||closed)throw Error('Unexpected quote in CSV');quoted=true;continue}
+ if(c===','||c==='\n'||c==='\r'){row.push(cell);cell='';closed=false;if(c!==','){if(c==='\r'&&raw[i+1]==='\n')i++;if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}continue}
+ if(closed){if(c===' '||c==='\t')continue;throw Error('Unexpected text after quoted field')}cell+=c}
+ if(quoted)throw Error('Unclosed CSV quote');row.push(cell);if(row.some(x=>x.trim()!==''))rows.push(row);
+ if(rows.length<2)throw Error('Export must include headers and at least one employee row.');
+ let headers=rows.shift().map(x=>x.trim());if(headers.some(x=>!x)||new Set(headers.map(norm)).size!==headers.length)throw Error('Blank or duplicate source headers are not supported.');
+ if(rows.some(r=>r.length!==headers.length))throw Error('A CSV row has a different column count than the header.');
+ if(rows.length>5000||headers.length>100)throw Error('Demo limit: 5,000 rows and 100 columns.');
+ return {headers,rows};
+}
+function autoMap(headers){let m={},b={};for(const f of FIELDS){let hits=headers.filter(h=>f.aliases.map(norm).includes(norm(h)));m[f.k]=hits.length===1?hits[0]:null;b[f.k]=hits.length===1?'Known alias':hits.length?'Ambiguous':'Unmapped'}return {m,b}}
+function cents(v){let s=String(v??'').trim();if(!s)return null;s=s.replace(/^\$/,'');if(!/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(s))return null;s=s.replaceAll(',','');let neg=s[0]==='-';if(neg)s=s.slice(1);let [a,b='']=s.split('.');let n=Number(a)*100+Number(b.padEnd(2,'0'));return Number.isSafeInteger(n)&&n<=1e12?(neg?-n:n):null}
+function num(v){return Number.isInteger(v)?v:null}
+function fmt(v,key){if(v===null||v===undefined)return 'Unavailable';return key==='employee_count'?String(v):new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100)}
+function evaluate(d,m,controls,confirmed,period){
+ let issues=[],mapped=[],stats={employee_count:d.rows.length};const add=(scope,desc,level='BLOCK')=>issues.push({scope,level,desc});
+ if(!confirmed)add('Mapping','Human mapping confirmation is required.');
+ if(!period||!/^\d{4}-\d{2}-\d{2}$/.test(period))add('Controls','A source control as-of date is required.');
+ let used=new Set(), validMap=true;for(const f of FIELDS){let h=m[f.k];if(!h||!d.headers.includes(h)){add('Mapping',f.label+' is unmapped.');validMap=false}else if(used.has(h)){add('Mapping',h+' maps to multiple target fields.');validMap=false}else used.add(h)}
+ let total={},validCount={};MONEY.forEach(k=>{total[k]=0;validCount[k]=0});
+ if(validMap){let ids=new Set();d.rows.forEach((r,i)=>{
+ let o={};for(const f of FIELDS)o[f.k]=String(r[d.headers.indexOf(m[f.k])]??'').trim();
+ let loc='Row '+(i+2)+(o.employee_id?' · '+o.employee_id:'');let id=o.employee_id.toUpperCase();
+ if(!id)add(loc,'Employee ID is missing.');else if(ids.has(id))add(loc,'Duplicate employee ID.');else ids.add(id);
+ o.employment_status=norm(o.employment_status);if(!['active','terminated'].includes(o.employment_status))add(loc,'Employment status requires review.');
+ o.work_state=o.work_state.toUpperCase();if(!STATES.has(o.work_state))add(loc,'Work state is missing or not in demo jurisdiction list.');
+ o.pay_frequency=norm(o.pay_frequency).replace(/ /g,'');if(!['weekly','biweekly','semimonthly','monthly'].includes(o.pay_frequency))add(loc,'Unrecognized pay frequency.');
+ for(const k of MONEY){const n=cents(o[k]);o[k]=n;if(n===null){add(loc,k+' is missing or invalid.');continue}if(n<0)add(loc,k+' is negative; adjustment requires review.');total[k]+=n;validCount[k]++}
+ if(MONEY.every(k=>o[k]!==null)&&o.ytd_gross-o.ytd_employee_tax-o.ytd_deductions!==o.ytd_net)add(loc,'Gross minus employee tax and deductions does not equal net pay for this simplified schema.');
+ mapped.push(o);
+ });}
+ for(const k of MONEY)stats[k]=validMap&&validCount[k]===d.rows.length?total[k]:null;
+ let reconciliation=[];for(const k of Object.keys(CTRL)){
+ let raw=String(controls[k]??'').trim();let expected=k==='employee_count'?(/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?Number(raw):null):cents(raw);
+ if(expected!==null&&expected<0)expected=null;
+ let actual=stats[k]??null,delta=(expected!==null&&actual!==null)?actual-expected:null;
+ if(expected===null)add('Controls','Independent '+k+' control is absent or invalid.');
+ if(actual===null)add('Controls','Cannot reconcile '+k+' because source values or mapping are incomplete.');
+ if(delta!==null&&delta!==0)add('Controls',k+' differs from the independent total by '+fmt(delta,k)+'.');
+ reconciliation.push({field:k,expected,actual,delta});
+ }
+ // A passed file assessment is not equivalent to overall payroll migration readiness.
+ return {issues,mapped,reconciliation,validMap,passed:issues.length===0,period,rowCount:d.rows.length,fieldCount:FIELDS.length,mappedCount:FIELDS.filter(f=>m[f.k]&&d.headers.includes(m[f.k])).length};
+}
+function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function table(id,heads,rows){let t=$(id);t.replaceChildren();let thead=el('thead'),r=el('tr');heads.forEach(x=>r.append(el('th',x)));thead.append(r);t.append(thead);let b=el('tbody');rows.forEach(arr=>{let r=el('tr');arr.forEach(x=>r.append(el('td',String(x??''))));b.append(r)});t.append(b)}
+function invalidate(){last=null;$('results').hidden=true;$('validationStatus').textContent='Run validation again after changes.'}
+function renderMap(){const body=$('mapping');body.replaceChildren();FIELDS.forEach(f=>{let tr=el('tr');tr.append(el('td',f.label));let td=el('td'),sel=el('select');sel.setAttribute('aria-label','Map '+f.label);sel.append(new Option('— Unmapped —',''));(data?.headers??[]).forEach(h=>sel.append(new Option(h,h)));sel.value=mapping[f.k]??'';sel.onchange=()=>{mapping[f.k]=sel.value||null;basis[f.k]='Manual';$('confirmed').checked=false;renderMap();invalidate()};td.append(sel);tr.append(td,el('td',basis[f.k]||'Unmapped','small'));body.append(tr)})}
+function load(raw,name,sample=false){try{let next=parseCSV(raw);data=next;let a=autoMap(next.headers);mapping=a.m;basis=a.b;$('confirmed').checked=false;$('aiJSON').value='';$('aiStatus').textContent='';$('prompt').hidden=true;for(let k in CTRL)$(CTRL[k]).value=sample?SAMPLECTRL[k]:'';$('period').value=sample?'2026-09-30':'';table('preview',next.headers,next.rows.slice(0,5));$('sourceStatus').textContent=name+' · '+next.rows.length+' employee rows · Preview: first '+Math.min(5,next.rows.length);$('sourceStatus').className='status';renderMap();invalidate()}catch(e){$('sourceStatus').textContent=e.message;$('sourceStatus').className='status error';data=null;mapping={};basis={};$('preview').replaceChildren();renderMap();invalidate()}}
+function makePrompt(){if(!data)throw Error('Load a synthetic export first.');return 'You are a conservative payroll data-mapping assistant. Use ONLY the synthetic CSV headers below and the illustrative target definitions. Match each target to a source header only if its meaning is sufficiently clear. Never assume employee taxes equal employer taxes, residence equals work state, per-pay-period equals year-to-date, or gross equals taxable wages. Return null if uncertain. Do not invent data or suggest live payroll actions. Return ONLY valid JSON with this shape: {"mapping":{"employee_id":null,"employment_status":null,"work_state":null,"pay_frequency":null,"ytd_gross":null,"ytd_employee_tax":null,"ytd_deductions":null,"ytd_net":null},"notes":[{"target":"field","reason":"brief rationale or question"}]}. Each non-null value must be exactly one listed source header and each header can be used at most once.\n\nSource headers: '+JSON.stringify(data.headers)+'\n\nTarget definitions:\n'+FIELDS.map(f=>f.k+': '+f.def).join('\n')}
+function verifyAI(str,headers){let o=JSON.parse(str.trim().replace(/^\`\`\`(?:json)?\s*/i,'').replace(/\s*\`\`\`$/,''));if(!o||!o.mapping||typeof o.mapping!=='object'||Array.isArray(o.mapping))throw Error('Expected a JSON object with a mapping object.');const keys=FIELDS.map(f=>f.k);if(Object.keys(o.mapping).some(k=>!keys.includes(k))||keys.some(k=>!Object.hasOwn(o.mapping,k)))throw Error('Model mapping must contain all and only target fields.');let seen=new Set();for(const k of keys){let h=o.mapping[k];if(h===null)continue;if(typeof h!=='string'||!headers.includes(h))throw Error('Invalid column for '+k);if(seen.has(h))throw Error('Model used the same column more than once.');seen.add(h)}return o}
+function csvEscape(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}
+function toCSV(rows){return [FIELDS.map(f=>f.k).join(','),...rows.map(r=>FIELDS.map(f=>csvEscape(MONEY.includes(f.k)?(r[f.k]===null?'':(r[f.k]/100).toFixed(2)):r[f.k])).join(','))].join('\r\n')}
+function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function showResults(r){$('results').hidden=false;$('banner').textContent=r.passed?'File-level checks passed · specialist approval still required':'Review required · '+r.issues.length+' blocking checks';$('banner').className='banner'+(r.passed?' good':'');let metrics=$('metrics');metrics.replaceChildren();for(let [v,l] of [[r.rowCount,'Employee rows'],[r.mappedCount+'/'+r.fieldCount,'Mapped fields'],[r.issues.length,'Blocking exceptions'],[r.reconciliation.filter(x=>x.delta===0).length+'/5','Controls reconciled']]){let c=el('div',undefined,'metric');c.append(el('strong',String(v)),el('span',l));metrics.append(c)}table('controlTable',['Control','Expected','Observed','Difference','Result'],r.reconciliation.map(x=>[x.field,fmt(x.expected,x.field),fmt(x.actual,x.field),fmt(x.delta,x.field),x.delta===0?'Match':x.delta===null?'Incomplete':'Mismatch']));table('issueTable',['Scope','Severity','Reason'],r.issues.length?r.issues.map(x=>[x.scope,x.level,x.desc]):[['—','None','No exceptions within demo scope.']]);$('downloadMapped').disabled=!r.passed;$('downloadHint').textContent=r.passed?'Normalized CSV is an illustrative review file, not a payroll import.':'Normalized CSV export is blocked until all demo checks pass.'}
+function init(){
+ $('loadIssues').onclick=()=>load(ISSUES,'Exception sample',true);$('loadClean').onclick=()=>load(CLEAN,'Clean sample',true);$('loadChallenge').onclick=()=>load(CHALLENGE,'AI mapping challenge',true);
+ $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;if(f.size>5e6){load('','Invalid file');$('sourceStatus').textContent='File exceeds the 5 MB demo limit.';return}try{await f.text().then(x=>load(x,f.name))}catch(e){$('sourceStatus').textContent='Could not read file.'}};
+ for(let k in CTRL)$(CTRL[k]).oninput=invalidate;$('period').oninput=invalidate;$('confirmed').onchange=invalidate;
+ $('openPrompt').onclick=()=>{try{$('prompt').textContent=makePrompt();$('prompt').hidden=false}catch(e){$('aiStatus').textContent=e.message}};
+ $('copyPrompt').onclick=async()=>{try{let p=makePrompt();$('prompt').textContent=p;$('prompt').hidden=false;try{await navigator.clipboard.writeText(p);$('aiStatus').textContent='Prompt copied.'}catch{$('aiStatus').textContent='Select and copy the displayed prompt.'}}catch(e){$('aiStatus').textContent=e.message}};
+ $('applyAI').onclick=()=>{try{if(!data)throw Error('Load a synthetic export first.');let o=verifyAI($('aiJSON').value,data.headers);mapping=o.mapping;for(const f of FIELDS)basis[f.k]=mapping[f.k]?'AI suggestion':'AI abstained';$('confirmed').checked=false;renderMap();invalidate();$('aiStatus').textContent='Suggestions applied. Review every field before validation.'}catch(e){$('aiStatus').textContent=e.message}};
+ $('validate').onclick=()=>{if(!data){$('validationStatus').textContent='Load an export first.';return}let controls={};for(let k in CTRL)controls[k]=$(CTRL[k]).value;last=evaluate(data,mapping,controls,$('confirmed').checked,$('period').value);showResults(last);$('validationStatus').textContent='Assessment generated.';$('results').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('downloadReport').onclick=()=>{if(!last)return;let {mapped,...assessment}=last;download('migration-assessment.json',JSON.stringify({prototype:true,production_approved:false,currency_units:'integer cents except employee_count',mapping,assessment},null,2),'application/json')};
+ $('downloadMapped').onclick=()=>{if(last?.passed)download('normalized-synthetic-payroll.csv',toCSV(last.mapped),'text/csv')};
+ load(ISSUES,'Exception sample',true);
+}
+if(typeof document!=='undefined')init();
+</script>
+</body></html>

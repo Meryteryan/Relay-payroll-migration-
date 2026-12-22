@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+*.log
+.DS_Store
+# Never commit real payroll exports or credentials.
+private-data/
+exports/
