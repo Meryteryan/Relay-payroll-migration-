@@ -11,6 +11,14 @@ An independent, synthetic-data experiment exploring whether an AI-assisted field
 
 No installation, API keys, payroll provider access or live employee data are needed. The offline prototype uses rules and deterministic code; the AI integration is an optional manual model-in-the-loop workflow.
 
+## Project management
+
+- [Roadmap and project sections](ROADMAP.md)
+- [Phase tracker — GitHub Issues](https://github.com/Meryteryan/Relay-payroll-migration-/issues)
+- [Decision log](docs/decisions.md)
+
+Start with [Phase 1: Research & discovery](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1).
+
 ## Research
 
 See [research agent instructions and experiment plan](docs/research-agent.md) for the problem statement, architecture, public sources, guardrails and evaluation metrics.
