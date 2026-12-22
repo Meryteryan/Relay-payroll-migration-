@@ -2,7 +2,7 @@
 
 **Goal:** Determine whether AI-assisted field mapping and deterministic validation can reduce the effort of payroll migration without compromising correctness or human oversight.
 
-**Current focus:** Phase 1 — research and discovery. The offline synthetic-data prototype and its eight regression tests are already available as a baseline. Do not expand its scope until the research identifies a well-supported bottleneck.
+**Current focus:** Phase 1 — public-source research documented; scope review pending. The [bottleneck analysis](docs/research/bottleneck-prioritization.md) recommends a provider-neutral payroll export preflight: reviewable schema mapping, independent controls and human-verified exception handling. The original offline prototype and eight tests remain our baseline; no provider capabilities or labor savings have been independently verified.
 
 ## Phase tracker
 

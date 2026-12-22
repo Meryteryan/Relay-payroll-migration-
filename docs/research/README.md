@@ -4,11 +4,11 @@
 
 ## Work products
 
-- `provider-comparison.md` — comparator matrix with direct source links and access dates
-- `migration-workflow.md` — stage-by-stage map, actors, inputs, outputs, dependencies, human gates
-- `bottleneck-prioritization.md` — hypotheses, evidence strength, relative feasibility and recommended MVP
+- [Provider comparison](provider-comparison.md) — comparator matrix with direct source links and access dates
+- [Migration workflow](migration-workflow.md) — stage-by-stage map, actors, inputs, outputs, dependencies, human gates
+- [Bottleneck prioritization and MVP](bottleneck-prioritization.md) — hypotheses, evidence strength, relative feasibility and recommended MVP
 
-These are planned documents; create them as the corresponding investigation is performed.
+**Desk research complete (December 22, 2026); scope review pending.** The linked documents contain the first public-source research findings, a synthesized workflow, and a proposed narrow MVP. Evidence gaps and specialist interview questions remain explicit.
 
 ## Source note template
 
