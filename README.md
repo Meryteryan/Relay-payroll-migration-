@@ -2,6 +2,10 @@
 
 An independent, synthetic-data experiment exploring whether an AI-assisted field-mapping and deterministic reconciliation pipeline could reduce payroll migration work while preserving human oversight and data quality.
 
+## Live demo
+
+**[Open Relay's hosted synthetic demo](https://radiant-kangaroo-9884e8.netlify.app/)** — no GitHub login required. The source/research repository remains private. This is a manually uploaded Netlify presentation release; GitHub pushes do not automatically deploy it. Only the standalone HTML was packaged for hosting.
+
 ## Current MVP — Relay v0.2
 
 **[Download the standalone browser lab](relay-v02.html)** (use GitHub's raw/download button, then open the downloaded HTML). No installation or API keys. Choose one-click guided cases for a clean migration, hidden employee discrepancies or metadata-only AI matching. Inspect source/control evidence and try manual-only mode. [Presentation release notes](docs/experiments/presentation-release.md). [Instructions and limitations](v02/README.md) · [Development verification](docs/experiments/phase-3-development-verification.md) · [Observed model trial](docs/experiments/phase-3-model-trial.md).

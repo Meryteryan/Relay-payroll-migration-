@@ -4,6 +4,8 @@
 
 ## Run it
 
+**[Hosted synthetic demo](https://radiant-kangaroo-9884e8.netlify.app/)** (manually deployed; source repository private).
+
 1. From the private repository, download [relay-v02.html](../relay-v02.html) using GitHub's raw/download control, then open the downloaded file in a modern desktop browser. The file bundles its own fictional cases, CSS and scripts; no network requests or dependencies. If a browser blocks local Web Crypto, use the local server option below.
 2. Or download/clone the repository, open `v02/index.html`, or run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://localhost:8000/v02/`.
 3. Choose the **Clean migration** guided card (or Clean · known headers under Other test cases), inspect eight suggested mappings and their definitions, check the four reviewer attestations (only after actually reviewing the fictional evidence), then **Confirm mapping & run checks**.
