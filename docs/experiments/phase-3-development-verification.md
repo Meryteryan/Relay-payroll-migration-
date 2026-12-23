@@ -9,7 +9,7 @@
 | Generated offline artifact | 2/2 tests pass | `tests/standalone.test.cjs` |
 | Total | 38/38 passing | `node --test tests/*.test.cjs` |
 | Development fixture envelopes | 12 structurally valid | Python Draft202012Validator and FormatChecker against Phase 2 contract; deliberate cross-record defects remain |
-| Browser smoke and visual QA | Partial manual verification | User's standalone browser: actual JSON rejection/recovery, AI mapping, confirmation, assessment and normalized download verified; full automated smoke still unexecuted (local Chromium unavailable) |
+| Browser smoke and visual QA | Partial manual verification | User's standalone browser: actual JSON rejection/recovery, AI mapping, confirmation, assessment, normalized download, offset blocking and diagnostic download verified; full automated smoke still unexecuted (local Chromium unavailable) |
 | Actual model handoff | One successful development trial | [Observed model trial](phase-3-model-trial.md): 8/8 mappings, 14/14 keyed checks, 5/5 aggregates, 0 findings; exact model version unknown. No benchmark or measured general effectiveness. |
 | Human labor and production behavior | Not tested | Phase 4 and practitioner research remain pending |
 
@@ -17,13 +17,25 @@
 
 The development offset case keeps aggregate gross, employee tax, employee deductions and net identical to the separately specified fictional controls. Employee SYN-001 gross and net are $100 too high; SYN-002 gross and net are $100 too low. Both simple cash equations still balance. The core identifies four employee-field mismatches, reports all five aggregate checks as matched, blocks normalized export, and emits a diagnostic. This demonstrates why aggregate-only checks are inadequate in this limited case.
 
+### Observed standalone browser negative test — December 22, 2026
+
+The operator loaded the `offset` fictional development fixture and confirmed all four attestations. The screenshot shows **Blocked**, the disabled normalized review download, all five aggregates matched, and four `ROW_MISMATCH` findings. The supplied [downloaded diagnostic JSON](evidence/2026-12-22-offset-diagnostic.json) records eight alias-rule mappings (no model involvement), 10/14 keyed comparisons matched, 5/5 aggregates matched, and four blocking findings, without normalized rows or provenance.
+
+| Fictional employee | Gross: observed minus expected | Net: observed minus expected |
+| --- | ---: | ---: |
+| SYN-001 | +$100.00 | +$100.00 |
+| SYN-002 | -$100.00 | -$100.00 |
+| Aggregate difference | $0.00 | $0.00 |
+
+Replayed the fixture using the UI's two-space envelope serialization, alias-rule mapping, recorded attestations and revision. All source/control and approval-binding hashes matched. The deterministic core itself returned BLOCKED with null normalized rows and provenance. Applying the UI's diagnostic serialization reproduced the downloaded packet byte-for-byte. Packet SHA-256: `96fa9b288b36cbbbe9cce9ee1c333c2b9a4ec4813d288fb22f72b6bdb2c497ad`. The result is a successful negative development test of the deterministic safeguards, not model error-detection evidence or proof of general payroll correctness.
+
 ## Covered failure classes
 
 Invalid/duplicate JSON and CSV headers; malformed/quoted CSV; wrong scope/date; missing/duplicate identity; internally inconsistent independent controls; wrong category values; malformed/excess precision/negative/overflow amounts; missing versus zero; incompatible gross/tax meanings; ambiguous or invented model proposals; explicit abstention; unused-column disposition; stale approval/hash binding; unsafe formulas and obvious sensitive headers. The synthetic-only guard and semantic veto rules are not comprehensive privacy or semantic guarantees.
 
 ## Remaining work
 
-1. Finish manual smoke coverage (offset block, stale approval, baseline clean case); run the supplied automated smoke script where Chromium is available. Standalone AI trial and normalized download observed.
+1. Finish manual smoke coverage (stale approval, baseline clean case); run the supplied automated smoke script where Chromium is available. Standalone AI trial, normalized download, offset blocking and diagnostic download observed.
 2. Real metadata-only model trial completed for one known development case; [observations, packet, and replay](phase-3-model-trial.md) recorded. Exact model version not captured; record exact model identifier when available in future benchmark runs.
 3. Create independent, frozen holdout families according to Phase 2 test plan. Keep these 12 development cases out of the benchmark.
 4. Conduct counterbalanced human timing, measure precision, recall, abstention, false passes/false alarms, and report observed results; no fabricated timings or ROI.

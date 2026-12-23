@@ -1,0 +1,279 @@
+{
+  "contract_version": "0.2",
+  "status": "BLOCKED",
+  "notice": "Fictional data only. Consistency with supplied controls is not payroll accuracy, tax compliance or go-live approval.",
+  "scope": {
+    "entity_id": "SYN-CO-ALPHA",
+    "tax_year": 2026,
+    "period_start": "2026-01-01",
+    "period_end": "2026-09-30",
+    "basis": "check_date",
+    "currency": "USD",
+    "granularity": "employee_ytd_summary",
+    "population": "all_paid_employees",
+    "profile": "simple_cash_v1"
+  },
+  "source_report_id": "SYN-REPORT-ALPHA-01",
+  "control_evidence_id": "SYN-CONTROL-ALPHA-01",
+  "control_provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+  "hashes": {
+    "csv_sha256": "4d71922b2c431c8f56adb2a4334fa8f4597fe629a14245e7ede4fc0b713087bb",
+    "envelope_sha256": "5007df972a580b0a0007d9fb560737ac2be43367bfe06b9543c012cb534e2d79",
+    "manifest_sha256": "b1b34a4d6403e4d2a408019be9c258185f5176aa961893557b3f0c0fefd52c2e",
+    "controls_sha256": "c0c8a4530069d64b1affc7e7cfbd7e694f8b277a97cc1e6252c88332f83d7c60"
+  },
+  "revision": 6,
+  "approval": {
+    "binding_sha256": "6018e2c562beeba902729e777c4676a8eb230c4eb7a9fed3ad09bdcf9cda3bc5",
+    "revision": 6,
+    "attest": {
+      "synthetic": true,
+      "scope": true,
+      "independent": true,
+      "semantics": true
+    }
+  },
+  "mapping": [
+    {
+      "target": "employee_id",
+      "header": "Staff Key",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "employment_status",
+      "header": "Status at cutoff",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "work_state",
+      "header": "Work postal",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "pay_frequency",
+      "header": "Pay cadence",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_gross",
+      "header": "Cash wages YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_employee_tax",
+      "header": "EE tax withheld YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_deductions",
+      "header": "EE cash cuts YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_net",
+      "header": "Take home YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    }
+  ],
+  "dispositions": [],
+  "model_record": null,
+  "issues": [
+    {
+      "code": "ROW_MISMATCH",
+      "message": "Employee-level field differs from control.",
+      "severity": "BLOCK",
+      "employee_id": "SYN-001",
+      "field": "ytd_gross"
+    },
+    {
+      "code": "ROW_MISMATCH",
+      "message": "Employee-level field differs from control.",
+      "severity": "BLOCK",
+      "employee_id": "SYN-001",
+      "field": "ytd_net"
+    },
+    {
+      "code": "ROW_MISMATCH",
+      "message": "Employee-level field differs from control.",
+      "severity": "BLOCK",
+      "employee_id": "SYN-002",
+      "field": "ytd_gross"
+    },
+    {
+      "code": "ROW_MISMATCH",
+      "message": "Employee-level field differs from control.",
+      "severity": "BLOCK",
+      "employee_id": "SYN-002",
+      "field": "ytd_net"
+    }
+  ],
+  "keyed_comparisons": [
+    {
+      "employee_id": "SYN-001",
+      "field": "employment_status",
+      "expected": "active",
+      "observed": "active",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "work_state",
+      "expected": "CA",
+      "observed": "CA",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "pay_frequency",
+      "expected": "biweekly",
+      "observed": "biweekly",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_gross",
+      "expected": 500000,
+      "observed": 510000,
+      "delta": 10000,
+      "match": false
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_employee_tax",
+      "expected": 100000,
+      "observed": 100000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_deductions",
+      "expected": 20000,
+      "observed": 20000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_net",
+      "expected": 380000,
+      "observed": 390000,
+      "delta": 10000,
+      "match": false
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "employment_status",
+      "expected": "terminated",
+      "observed": "terminated",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "work_state",
+      "expected": "NY",
+      "observed": "NY",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "pay_frequency",
+      "expected": "monthly",
+      "observed": "monthly",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_gross",
+      "expected": 400000,
+      "observed": 390000,
+      "delta": -10000,
+      "match": false
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_employee_tax",
+      "expected": 80000,
+      "observed": 80000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_deductions",
+      "expected": 10000,
+      "observed": 10000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_net",
+      "expected": 310000,
+      "observed": 300000,
+      "delta": -10000,
+      "match": false
+    }
+  ],
+  "aggregate": [
+    {
+      "field": "employee_count",
+      "expected": 2,
+      "observed": 2,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_gross",
+      "expected": 900000,
+      "observed": 900000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_employee_tax",
+      "expected": 180000,
+      "observed": 180000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_deductions",
+      "expected": 30000,
+      "observed": 30000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_net",
+      "expected": 690000,
+      "observed": 690000,
+      "delta": 0,
+      "match": true
+    }
+  ],
+  "normalized_rows": null,
+  "provenance": null
+}

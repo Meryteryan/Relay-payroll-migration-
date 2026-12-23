@@ -76,6 +76,6 @@ This verifies that the manual AI handoff, JSON rejection/recovery, human confirm
 
 ## Next browser tests
 
-- Load Offset errors · totals still match. Expect five matched aggregates but four employee-level findings, status BLOCKED and disabled normalized download. Save diagnostic JSON.
-- Verify that changing an attestation after a successful assessment invalidates approval and hides the results until re-confirmed.
-- Exercise the baseline clean known-headers case and, where available, run the modular and standalone automated Playwright smoke script. Full automated browser smoke remains unexecuted; do not claim otherwise.
+- [x] Offset errors · totals still match: observed five matched aggregates, four employee-level findings, status BLOCKED and disabled normalized download; [diagnostic packet](evidence/2026-12-22-offset-diagnostic.json) saved and replayed exactly. This test used deterministic alias rules, not AI.
+- [ ] Verify that changing an attestation after a successful assessment invalidates approval and hides the results until re-confirmed.
+- [ ] Exercise the baseline clean known-headers case and, where available, run the modular and standalone automated Playwright smoke script. Full automated browser smoke remains unexecuted; do not claim otherwise.
