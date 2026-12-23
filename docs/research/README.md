@@ -1,8 +1,10 @@
 # Research & discovery
 
-**Active deliverable:** Phase 1 public-source workflow comparison and bottleneck prioritization. See [Phase 1 issue](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1).
+**Completed desk-research deliverable:** Phase 1 public-source workflow comparison and bottleneck prioritization. Practitioner discovery continues in parallel. See [Phase 1 issue](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1).
 
 ## Work products
+
+- [Practitioner discovery plan + LinkedIn outreach scripts](practitioner-discovery.md) — independent, voluntary interviews, sprint tracker and research synthesis
 
 - [Phase 1 deep dive: effort, difficult exceptions, AI vs rules](phase-1-deep-dive.md) — quantitative evidence with limitations, competitor overlap, explicit exception tests, and proposed benchmark design
 
@@ -10,7 +12,7 @@
 - [Migration workflow](migration-workflow.md) — stage-by-stage map, actors, inputs, outputs, dependencies, human gates
 - [Bottleneck prioritization and MVP](bottleneck-prioritization.md) — hypotheses, evidence strength, relative feasibility and recommended MVP
 
-**Desk research expanded (December 22, 2026); revised scope review pending.** Provider-specific AI migration and generic AI mapping/validation products already exist; the revised hypothesis is a measured payroll-specific preflight advantage, not a verified market gap. The linked documents contain the first public-source research findings, a synthesized workflow, and a proposed narrow MVP. Evidence gaps and specialist interview questions remain explicit.
+**Desk research complete for current technical exploration (December 22, 2026); practitioner discovery remains open.** Provider-specific AI migration and generic AI mapping/validation products already exist; the revised hypothesis is a measured payroll-specific preflight advantage, not a verified market gap. The linked documents contain the first public-source research findings, a synthesized workflow, and a proposed narrow MVP. Evidence gaps and specialist interview questions remain explicit.
 
 ## Source note template
 

@@ -2,7 +2,7 @@
 
 **Goal:** Determine whether AI-assisted field mapping and deterministic validation can reduce the effort of payroll migration without compromising correctness or human oversight.
 
-**Current focus:** Phase 1 — public-source research documented; scope review pending. The [bottleneck analysis](docs/research/bottleneck-prioritization.md) recommends a provider-neutral payroll export preflight: reviewable schema mapping, independent controls and human-verified exception handling. The [Phase 1 deep dive](docs/research/phase-1-deep-dive.md) documents substantial competitive overlap, limitations of published labor figures, critical exception classes, and a proposed manual/rules/hybrid benchmark. Scope remains subject to approval; no unmet market or payroll-specific AI advantage is established. The original offline prototype and eight tests remain our baseline; no provider performance or labor savings have been independently verified.
+**Current focus:** Phase 2 — technical feasibility and architecture. Initial desk research and narrow experiment scope approved for progression; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel ([#5](https://github.com/Meryteryan/Relay-payroll-migration-/issues/5)). [Phase 2 design](docs/architecture/README.md) drafted and structurally checked; review before implementation. Competitive overlap and actual labor savings remain unresolved. No product audit or live provider testing.
 
 ## Phase tracker
 
@@ -14,6 +14,10 @@
 | 4. Benchmark & business case | Week 3 | [#4](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4) | Reported results, limitations and next-step recommendation |
 
 Timing is a proposed sequence, not a commitment. The [Issues tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues) is the source of truth for task-level status: check off work there, attach evidence in comments or commit links, and close a phase only when its completion gate is met.
+
+## Parallel research track
+
+[Practitioner discovery (#5)](https://github.com/Meryteryan/Relay-payroll-migration-/issues/5): outreach, voluntary interviews and anonymized synthesis to challenge assumptions, without blocking synthetic design. No outreach has been sent.
 
 ## Project sections
 
@@ -45,4 +49,4 @@ Timing is a proposed sequence, not a commitment. The [Issues tracker](https://gi
 
 ## Non-negotiable boundaries
 
-Use only publicly available authorized documentation and fictional data. Never include internal employer information, customer or employee records, proprietary export schemas, credentials, or actual payroll documents. Do not run payroll, make tax filings, access a live system, or claim production readiness. A model may suggest mappings but deterministic checks and human approval govern review.
+Use only publicly available authorized documentation, fictional payroll data and consented anonymized non-sensitive practitioner observations. Never include internal employer information, customer or employee records, proprietary export schemas, credentials, or actual payroll documents. Do not run payroll, make tax filings, access a live system, or claim production readiness. A model may suggest mappings but deterministic checks and human approval govern review.

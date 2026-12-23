@@ -17,7 +17,7 @@ No installation, API keys, payroll provider access or live employee data are nee
 - [Phase tracker — GitHub Issues](https://github.com/Meryteryan/Relay-payroll-migration-/issues)
 - [Decision log](docs/decisions.md)
 
-Start with [Phase 1: Research & discovery](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1).
+**Current phase:** [Phase 2: Technical feasibility](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2) — [architecture design](docs/architecture/README.md). [Phase 1 research](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1) is complete for the current scope; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel. The working prototype remains the original baseline, not v0.2.
 
 ## Research
 
@@ -31,4 +31,4 @@ Run `node --test tests/validation.test.cjs` from the repository root (Node.js 20
 
 This is not a payroll product, actual provider integration, or tax-compliance certification. It does not run payroll or import anything into a live system. File-level validation covers a simplified one-employee-per-row year-to-date summary with a deliberately narrow gross-to-net equation. A passing demo is not production approval.
 
-Use fictional data and publicly available information only. Do not commit sensitive employee records, employer-confidential information, credentials, unreleased strategies, or proprietary provider schemas. Human payroll specialist review is essential before any real migration.
+Use fictional payroll data, publicly available information and consented anonymized non-sensitive practitioner observations only. Do not commit sensitive employee records, employer-confidential information, credentials, unreleased strategies, or proprietary provider schemas. Human payroll specialist review is essential before any real migration.
