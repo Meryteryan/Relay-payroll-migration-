@@ -1,0 +1,300 @@
+{
+  "contract_version": "0.2",
+  "status": "READY_FOR_REVIEW",
+  "notice": "Fictional data only. Consistency with supplied controls is not payroll accuracy, tax compliance or go-live approval.",
+  "scope": {
+    "entity_id": "SYN-CO-ALPHA",
+    "tax_year": 2026,
+    "period_start": "2026-01-01",
+    "period_end": "2026-09-30",
+    "basis": "check_date",
+    "currency": "USD",
+    "granularity": "employee_ytd_summary",
+    "population": "all_paid_employees",
+    "profile": "simple_cash_v1"
+  },
+  "source_report_id": "SYN-REPORT-ALPHA-01",
+  "control_evidence_id": "SYN-CONTROL-ALPHA-01",
+  "control_provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+  "hashes": {
+    "csv_sha256": "2dee4f362b21b60f9ed47643625836f3468c04492966eac381ca54ea5f883464",
+    "envelope_sha256": "eba7b5f269d3a853b610b8644cb974d072d831e4cedfd3439a714e2d771134d6",
+    "manifest_sha256": "d2ad966665bcfb62fda0f6bbffa30a88d0fc25e8deb77542acaaab7442276843",
+    "controls_sha256": "c0c8a4530069d64b1affc7e7cfbd7e694f8b277a97cc1e6252c88332f83d7c60"
+  },
+  "revision": 12,
+  "approval": {
+    "binding_sha256": "fa3e73dac088fcab43c8cb4e5a56403e64789e89a696f0ff349920d7bde67753",
+    "revision": 12,
+    "attest": {
+      "synthetic": true,
+      "scope": true,
+      "independent": true,
+      "semantics": true
+    }
+  },
+  "mapping": [
+    {
+      "target": "employee_id",
+      "header": "Staff Key",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "employment_status",
+      "header": "Status at cutoff",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "work_state",
+      "header": "Work postal",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "pay_frequency",
+      "header": "Pay cadence",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_gross",
+      "header": "Cash wages YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_employee_tax",
+      "header": "EE tax withheld YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_deductions",
+      "header": "EE cash cuts YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    },
+    {
+      "target": "ytd_net",
+      "header": "Take home YTD",
+      "method": "alias",
+      "rationale": "Exact normalized alias; reviewer must confirm the supplied definition.",
+      "evidence": "header"
+    }
+  ],
+  "dispositions": [],
+  "model_record": null,
+  "issues": [],
+  "keyed_comparisons": [
+    {
+      "employee_id": "SYN-001",
+      "field": "employment_status",
+      "expected": "active",
+      "observed": "active",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "work_state",
+      "expected": "CA",
+      "observed": "CA",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "pay_frequency",
+      "expected": "biweekly",
+      "observed": "biweekly",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_gross",
+      "expected": 500000,
+      "observed": 500000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_employee_tax",
+      "expected": 100000,
+      "observed": 100000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_deductions",
+      "expected": 20000,
+      "observed": 20000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-001",
+      "field": "ytd_net",
+      "expected": 380000,
+      "observed": 380000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "employment_status",
+      "expected": "terminated",
+      "observed": "terminated",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "work_state",
+      "expected": "NY",
+      "observed": "NY",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "pay_frequency",
+      "expected": "monthly",
+      "observed": "monthly",
+      "delta": null,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_gross",
+      "expected": 400000,
+      "observed": 400000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_employee_tax",
+      "expected": 80000,
+      "observed": 80000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_deductions",
+      "expected": 10000,
+      "observed": 10000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "employee_id": "SYN-002",
+      "field": "ytd_net",
+      "expected": 310000,
+      "observed": 310000,
+      "delta": 0,
+      "match": true
+    }
+  ],
+  "aggregate": [
+    {
+      "field": "employee_count",
+      "expected": 2,
+      "observed": 2,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_gross",
+      "expected": 900000,
+      "observed": 900000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_employee_tax",
+      "expected": 180000,
+      "observed": 180000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_deductions",
+      "expected": 30000,
+      "observed": 30000,
+      "delta": 0,
+      "match": true
+    },
+    {
+      "field": "ytd_net",
+      "expected": 690000,
+      "observed": 690000,
+      "delta": 0,
+      "match": true
+    }
+  ],
+  "normalized_rows": [
+    {
+      "employee_id": "SYN-001",
+      "employment_status": "active",
+      "work_state": "CA",
+      "pay_frequency": "biweekly",
+      "ytd_gross": 500000,
+      "ytd_employee_tax": 100000,
+      "ytd_deductions": 20000,
+      "ytd_net": 380000
+    },
+    {
+      "employee_id": "SYN-002",
+      "employment_status": "terminated",
+      "work_state": "NY",
+      "pay_frequency": "monthly",
+      "ytd_gross": 400000,
+      "ytd_employee_tax": 80000,
+      "ytd_deductions": 10000,
+      "ytd_net": 310000
+    }
+  ],
+  "provenance": [
+    {
+      "employee_id": "SYN-001",
+      "line": 2,
+      "source_headers": {
+        "employee_id": "Staff Key",
+        "employment_status": "Status at cutoff",
+        "work_state": "Work postal",
+        "pay_frequency": "Pay cadence",
+        "ytd_gross": "Cash wages YTD",
+        "ytd_employee_tax": "EE tax withheld YTD",
+        "ytd_deductions": "EE cash cuts YTD",
+        "ytd_net": "Take home YTD"
+      }
+    },
+    {
+      "employee_id": "SYN-002",
+      "line": 3,
+      "source_headers": {
+        "employee_id": "Staff Key",
+        "employment_status": "Status at cutoff",
+        "work_state": "Work postal",
+        "pay_frequency": "Pay cadence",
+        "ytd_gross": "Cash wages YTD",
+        "ytd_employee_tax": "EE tax withheld YTD",
+        "ytd_deductions": "EE cash cuts YTD",
+        "ytd_net": "Take home YTD"
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ function refreshApprove(){$("approve").disabled=!input||!Object.values(attested(
 function invalidate(resetAttest=true){
  revision++;result=null;$("downloadReview").disabled=true;show("resultsPanel",false);$("reconcileStat").textContent="—";$("exceptionStat").textContent="—";
  if(resetAttest)attestIds.forEach(x=>$(x).checked=false);
- badge("reviewBadge","Not confirmed");$("status").textContent=input?"Needs review":"Not started";$("statusDot").className="dot";
+ badge("reviewBadge","Not confirmed");$("status").textContent=input?"Needs review":"Not started";$("statusDot").className="dot";msg("reviewMessage","");
  $("mappingStat").textContent=input?mapping.filter(m=>m.header).length+"/8":"—";
  promptRecord=null;$("prompt").value="";$("copyPrompt").disabled=true;$("applyModel").disabled=true;
  refreshApprove();

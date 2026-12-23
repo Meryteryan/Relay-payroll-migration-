@@ -18,3 +18,30 @@ test('all UI DOM IDs referenced in code exist, no duplicate IDs',()=>{
  assert.equal(new Set(ids).size,ids.length);
  for(const match of ui.matchAll(/\$\("([^"]+)"\)/g))assert.ok(ids.includes(match[1]),match[1]);
 });
+test('UI handler regression: invalidating approval hides export and clears stale success text',async()=>{
+ // Minimal DOM doubles exercise handlers, not browser rendering or actual downloads.
+ const elements=new Map();
+ const element=()=>({files:[],checked:false,hidden:true,disabled:false,value:'',textContent:'',className:'',handlers:{},append(){},replaceChildren(){},setAttribute(){},addEventListener(event,fn){this.handlers[event]=fn}});
+ const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)};
+ const R=require('../v02/core.js');
+ const fixture=require('../fixtures/v02/development.json').find(x=>x.id==='clean');
+ const context=vm.createContext({window:{Relay:R,RELAY_FIXTURES:[fixture]},document:{getElementById:get,createElement:element},structuredClone,Intl});
+ vm.runInContext(fs.readFileSync(path.join(root,'v02/ui.js'),'utf8'),context);
+ get('fixture').value='clean';get('loadFixture').handlers.click();
+ for(let i=0;i<200&&get('loadBadge').textContent!=='Loaded';i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(get('loadBadge').textContent,'Loaded');
+ for(const id of ['attSynthetic','attScope','attIndependent','attSemantics']){get(id).checked=true;get(id).handlers.change()}
+ assert.equal(get('approve').disabled,false);
+ await get('approve').handlers.click();
+ assert.equal(get('resultBadge').textContent,'Ready for review');
+ assert.equal(get('resultsPanel').hidden,false);
+ assert.equal(get('downloadReview').disabled,false);
+ assert.match(get('reviewMessage').textContent,/Review was bound/);
+ get('attScope').checked=false;get('attScope').handlers.change();
+ assert.equal(get('reviewBadge').textContent,'Not confirmed');
+ assert.equal(get('resultsPanel').hidden,true);
+ assert.equal(get('downloadReview').disabled,true);
+ assert.equal(get('approve').disabled,true);
+ assert.equal(get('reviewMessage').textContent,'');
+ assert.equal(get('reviewMessage').className,'feedback ');
+});

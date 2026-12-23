@@ -60,6 +60,9 @@ def test_app(page, uri):
     assert page.locator("#resultBadge").inner_text() == "Ready for review"
     page.locator("#attScope").uncheck()
     assert page.locator("#resultsPanel").is_hidden()
+    assert page.locator("#reviewBadge").inner_text() == "Not confirmed"
+    assert page.locator("#downloadReview").is_disabled()
+    assert page.locator("#reviewMessage").inner_text() == ""
     assert not errors, errors
 
 if __name__ == "__main__":

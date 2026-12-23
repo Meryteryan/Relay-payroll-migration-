@@ -77,5 +77,6 @@ This verifies that the manual AI handoff, JSON rejection/recovery, human confirm
 ## Next browser tests
 
 - [x] Offset errors · totals still match: observed five matched aggregates, four employee-level findings, status BLOCKED and disabled normalized download; [diagnostic packet](evidence/2026-12-22-offset-diagnostic.json) saved and replayed exactly. This test used deterministic alias rules, not AI.
-- [ ] Verify that changing an attestation after a successful assessment invalidates approval and hides the results until re-confirmed.
-- [ ] Exercise the baseline clean known-headers case and, where available, run the modular and standalone automated Playwright smoke script. Full automated browser smoke remains unexecuted; do not claim otherwise.
+- [x] Revoked-approval state after a successful assessment observed: unchecked attestations, Not confirmed and absent assessment. Stale green confirmation message found and fixed; [post-fix visual check pending](https://github.com/Meryteryan/Relay-payroll-migration-/issues/6).
+- [x] Baseline clean known-headers case passed; [downloaded review packet](evidence/2026-12-22-clean-review.json) replayed exactly.
+- [ ] Run automated modular and standalone Playwright smoke and retest patched UI in a real browser ([#6](https://github.com/Meryteryan/Relay-payroll-migration-/issues/6)).
