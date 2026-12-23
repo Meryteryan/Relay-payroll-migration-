@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Relay — Payroll preflight</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">R</span><div><strong>Relay</strong><small>Payroll migration lab</small></div></div><nav><a href="../index.html">Original prototype</a><span class="pill">v0.2 · Synthetic only</span></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow">MIGRATION PREFLIGHT</p><h1>Review before you migrate.</h1><p>Map unfamiliar payroll fields, confirm their meaning, and reconcile every employee against independent controls.</p></div><div class="hero-status"><span id="statusDot" class="dot"></span><div><small>Current assessment</small><strong id="status">Not started</strong></div></div></section>
+<div class="notice"><strong>Fictional data only.</strong> This offline lab does not connect to payroll providers, calculate taxes, or authorize a migration. Never upload real employee records or internal employer files.</div>
+<div class="overview" aria-label="Current run summary">
+<div><span>01 · Source</span><strong id="sourceStat">—</strong><small id="sourceSub">Choose a development case</small></div>
+<div><span>02 · Mapping</span><strong id="mappingStat">—</strong><small>Required fields proposed</small></div>
+<div><span>03 · Reconciliation</span><strong id="reconcileStat">—</strong><small>Employee checks matched</small></div>
+<div><span>04 · Exceptions</span><strong id="exceptionStat">—</strong><small>Blocking findings</small></div>
+</div>
+<section class="panel" id="sourcePanel"><div class="panelHead"><div><h2>1. Load inputs</h2><p>Start with a supplied case, or use your own invented CSV and contract envelope.</p></div><span id="loadBadge" class="tag">Waiting</span></div>
+<div class="split">
+<div class="subpanel"><label for="fixture">Development case</label><select id="fixture"></select><div class="actions"><button id="loadFixture" class="primary">Load case</button><button id="exportSource" disabled>Download case files</button></div><p id="fixtureHint" class="muted">Cases are development fixtures, not benchmark holdouts.</p></div>
+<div class="subpanel"><label for="csvFile">Fictional CSV</label><input type="file" id="csvFile" accept=".csv,text/csv"><label for="jsonFile">Manifest + independent controls (.json)</label><input type="file" id="jsonFile" accept=".json,application/json"><label class="check"><input id="uploadAttest" type="checkbox"> I confirm both files are entirely fictional.</label><button id="loadUpload" disabled>Load selected files</button></div>
+</div><p id="loadMessage" class="feedback" role="status"></p><div id="scope" class="scope" hidden></div>
+</section>
+<section class="panel" id="mapPanel" hidden><div class="panelHead"><div><h2>2. Map fields</h2><p>Known aliases and fuzzy suggestions are starting points, not approvals.</p></div><div class="actions"><button id="rerunRules">Suggest with rules</button><button id="clearMap">Clear mappings</button></div></div>
+<div class="tablewrap"><table><thead><tr><th>Canonical field</th><th>Source column</th><th>Evidence / method</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+<div id="extraColumns" hidden><h3>Unmapped source columns</h3><p class="muted">Explicitly acknowledge only defined, irrelevant columns. Required unmapped fields still block.</p><div id="extraRows"></div></div>
+<details id="modelPanel"><summary>AI-assisted mapping · optional, metadata only</summary><p>Generate a prompt for unresolved fields. Copy it to a model of your choice and paste the structured JSON response here. Relay never makes a network request.</p><div class="split"><div><label for="prompt">Prompt (fictional headers and definitions only)</label><textarea id="prompt" rows="8" readonly placeholder="Generate a prompt after leaving a field unresolved."></textarea><div class="actions"><button id="makePrompt">Generate prompt</button><button id="copyPrompt" disabled>Copy prompt</button></div></div><div><label for="modelName">Model / version (as reported by you)</label><input id="modelName" maxlength="100" placeholder="e.g. model and version"><label for="modelJson">Model JSON response</label><textarea id="modelJson" rows="5" placeholder='Paste JSON proposals only'></textarea><div class="actions"><button id="applyModel" disabled>Validate & apply proposals</button><button id="mockModel">Load fictional example response</button></div></div></div><p id="modelMessage" class="feedback" role="status"></p></details>
+</section>
+<section class="panel" id="reviewPanel" hidden><div class="panelHead"><div><h2>3. Confirm & reconcile</h2><p>Confirm scope, evidence independence, and each proposed meaning before checking values.</p></div><span id="reviewBadge" class="tag">Not confirmed</span></div>
+<div class="reviewChecks"><label class="check"><input id="attSynthetic" type="checkbox"> All inputs and descriptions are fictional.</label><label class="check"><input id="attScope" type="checkbox"> I reviewed the entity, full YTD period, check-date basis and population.</label><label class="check"><input id="attIndependent" type="checkbox"> I reviewed separate control evidence and did not derive it from the uploaded source.</label><label class="check"><input id="attSemantics" type="checkbox"> I reviewed all mapped definitions and unused-column dispositions; no unresolved meaning is being approved.</label></div>
+<div class="actions"><button id="approve" class="primary" disabled>Confirm mapping & run checks</button><button id="diagnose">Run diagnostic without approval</button></div><p id="reviewMessage" class="feedback" role="status"></p>
+</section>
+<section class="panel" id="resultsPanel" hidden><div class="panelHead"><div><h2>4. Assessment</h2><p id="assessmentText">Review the findings.</p></div><span id="resultBadge" class="tag">Blocked</span></div>
+<div class="actions"><button id="downloadDiagnostic">Download diagnostic JSON</button><button id="downloadReview" class="primary" disabled>Download normalized review packet</button></div>
+<div id="aggregateWrap" hidden><h3>Independent aggregate controls</h3><div class="tablewrap"><table><thead><tr><th>Control</th><th>Expected</th><th>Observed</th><th>Difference</th><th>Status</th></tr></thead><tbody id="aggregateRows"></tbody></table></div></div>
+<h3>Blocking findings <span class="count" id="findingCount">0</span></h3><div id="findings"></div>
+<div id="keyedWrap" hidden><details open><summary>Employee-level comparison</summary><p class="muted">All mismatched employee fields appear first. Money is displayed in dollars; reports store exact cents.</p><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Field</th><th>Expected</th><th>Observed</th><th>Status</th></tr></thead><tbody id="keyedRows"></tbody></table></div></details></div>
+</section>
+<footer>Relay v0.2 · Local, synthetic-data research prototype. No production readiness, tax or payroll assurance.</footer>
+</main><script src="../fixtures/v02/development.js"></script><script src="core.js"></script><script src="ui.js"></script></body></html>

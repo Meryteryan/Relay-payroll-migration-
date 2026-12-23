@@ -1,6 +1,6 @@
 # Technical feasibility & architecture
 
-**Active phase:** [#2](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2). Technical design drafted and structurally checked; review required before Phase 3 implementation. Practitioner discovery runs in parallel.
+**Completed design phase:** [#2](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2). Technical design approved for Phase 3; see [MVP implementation and limitations](../../v02/README.md). Practitioner discovery runs in parallel.
 
 ## Design documents
 
@@ -26,4 +26,4 @@ Only fictional data and authorized public documentation. No live accounts or cre
 - Will the hybrid distinguish ambiguous semantics and outperform a strong rules baseline?
 - Which optional external model, if any, is suitable for synthetic metadata-only testing?
 
-User review is the phase gate; implementation and benchmarking follow in phases 3–4.
+Phase 2 closed for the selected offline scope. Implementation verification and browser/model trial remain in Phase 3; Phase 4 benchmarks pending.

@@ -13,6 +13,8 @@ Record consequential choices here, with the evidence and conditions that could c
 | 2026-12-22 | Advance to technical design while practitioner discovery runs in parallel | Mery approved proceeding; independent interviews remain valuable and pending. Use the [discovery sprint](research/practitioner-discovery.md), not confidential employer sources. | Review after interviews or conflicting evidence. |
 | 2026-12-22 | Define v0.2 as an offline synthetic CSV + explicit source metadata + independent keyed and aggregate controls | Provider access/coverage varies; exact declared scope and money semantics, no model on employee rows, and fail-closed review gates make a bounded experiment feasible. See [architecture](architecture/README.md). | Review contract before implementation; after timing and holdout tests, revise or stop. |
 
+| 2026-12-22 | Implement v0.2 offline: preserve root prototype; use separate core and standalone HTML | Narrow experiment supports deterministic keyed and aggregate checks, metadata-only model proposal handoff, explicit attestations and fail-closed exports without live provider access. No AI performance claim; 38 development tests pass, UI smoke remains unverified. | Review browser smoke, actual model response and holdout benchmark. [MVP guide](../v02/README.md). |
+
 ## New decision template
 
 - Date and identifier:

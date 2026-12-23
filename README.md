@@ -2,7 +2,11 @@
 
 An independent, synthetic-data experiment exploring whether an AI-assisted field-mapping and deterministic reconciliation pipeline could reduce payroll migration work while preserving human oversight and data quality.
 
-## Quick start
+## Current MVP — Relay v0.2
+
+**[Download the standalone browser lab](relay-v02.html)** (use GitHub's raw/download button, then open the downloaded HTML). No installation or API keys. Use fictional built-in cases to try mapping, employee-keyed reconciliation, and blocked/ready review files. [Instructions and limitations](v02/README.md) · [Development verification](docs/experiments/phase-3-development-verification.md).
+
+## Original prototype quick start
 
 - Open `index.html` in a desktop browser (download the file first if viewing it in GitHub).
 - Load the exception sample, inspect its mappings, confirm them, and run validation.
@@ -17,7 +21,7 @@ No installation, API keys, payroll provider access or live employee data are nee
 - [Phase tracker — GitHub Issues](https://github.com/Meryteryan/Relay-payroll-migration-/issues)
 - [Decision log](docs/decisions.md)
 
-**Current phase:** [Phase 2: Technical feasibility](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2) — [architecture design](docs/architecture/README.md). [Phase 1 research](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1) is complete for the current scope; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel. The working prototype remains the original baseline, not v0.2.
+**Prior design phase:** [Phase 2: Technical feasibility](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2) — [architecture design](docs/architecture/README.md). [Phase 1 research](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1) is complete for the current scope; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel. The v0.2 implementation is now available; [Phase 3 tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues/3) remains open for a browser check and real metadata-only model trial.
 
 ## Research
 
@@ -25,7 +29,7 @@ See [research agent instructions and experiment plan](docs/research-agent.md) fo
 
 ## Tests
 
-Run `node --test tests/validation.test.cjs` from the repository root (Node.js 20+). Tests exercise the actual embedded validation logic, including the clean and deliberately broken synthetic fixtures, mapping conflicts, missing controls, currency parsing, CSV quoting and model-output validation.
+Run `node --test tests/*.test.cjs` from the repository root (Node.js 20+). Tests exercise the actual embedded validation logic, including the clean and deliberately broken synthetic fixtures, mapping conflicts, missing controls, currency parsing, CSV quoting and model-output validation.
 
 ## Scope and limitations
 

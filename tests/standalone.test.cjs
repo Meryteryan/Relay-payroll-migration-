@@ -1,0 +1,20 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+test('standalone contains exact hash-pinned CSS/scripts, no external asset URLs or network connections',()=>{
+ const file=fs.readFileSync(path.join(root,'relay-v02.html'),'utf8');
+ const scripts=[...file.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+ const style=file.match(/<style>([\s\S]*?)<\/style>/)[1];
+ assert.equal(scripts.length,3);
+ for(const [index,name] of ['fixtures/v02/development.js','v02/core.js','v02/ui.js'].entries())assert.equal(scripts[index],fs.readFileSync(path.join(root,name),'utf8'));
+ assert.equal(style,fs.readFileSync(path.join(root,'v02/style.css'),'utf8'));
+ for(const s of [style,...scripts])assert.ok(file.includes("'sha256-"+crypto.createHash("sha256").update(s).digest("base64")+"'"));
+ assert.ok(file.includes("connect-src 'none'"));assert.equal(/<script[^>]*src=|<link[^>]*href=/.test(file),false);
+ const context=vm.createContext({window:{},crypto:crypto.webcrypto,TextEncoder,TextDecoder});vm.runInContext(scripts[0],context);vm.runInContext(scripts[1],context);assert.equal(context.window.RELAY_FIXTURES.length,12);assert.equal(context.Relay.FIELDS.length,8);
+});
+test('all UI DOM IDs referenced in code exist, no duplicate IDs',()=>{
+ const html=fs.readFileSync(path.join(root,'v02/index.html'),'utf8');
+ const ui=fs.readFileSync(path.join(root,'v02/ui.js'),'utf8');
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const match of ui.matchAll(/\$\("([^"]+)"\)/g))assert.ok(ids.includes(match[1]),match[1]);
+});

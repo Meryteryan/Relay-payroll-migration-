@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "clean",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "clean.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "READY_FOR_REVIEW"
+  },
+  {
+    "id": "offset",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5100.00,1000.00,200.00,3900.00\nSYN-002,Terminated,NY,Monthly,3900.00,800.00,100.00,3000.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "offset.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "ROW_MISMATCH"
+  },
+  {
+    "id": "missing-former",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "missing-former.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "ID_MISSING"
+  },
+  {
+    "id": "duplicate",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-001,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "duplicate.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "ID_DUPLICATE"
+  },
+  {
+    "id": "wrong-period",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "wrong-period.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-06-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "SCOPE_MISMATCH"
+  },
+  {
+    "id": "control-mismatch",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "control-mismatch.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900100,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "CONTROL_INCONSISTENT"
+  },
+  {
+    "id": "invalid-money",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.001,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "invalid-money.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "INVALID_MONEY"
+  },
+  {
+    "id": "category-swap",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Terminated,NY,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Active,CA,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "category-swap.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "ROW_MISMATCH"
+  },
+  {
+    "id": "unfamiliar",
+    "csv": "Personnel code,Lifecycle flag,Job situs,Interval code,Cumulative cash compensation,Worker levy retained,Worker nonlevy abatements,Cash received cumulative\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "unfamiliar.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Personnel code",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Lifecycle flag",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Job situs",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Interval code",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cumulative cash compensation",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "Worker levy retained",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "Worker nonlevy abatements",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Cash received cumulative",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "REQUIRES_MAPPING"
+  },
+  {
+    "id": "ambiguous",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,Levy X,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "ambiguous.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "Levy X",
+            "definition": null
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "SEMANTIC_UNRESOLVED"
+  },
+  {
+    "id": "wrong-semantic",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Taxable wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "wrong-semantic.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Taxable wages YTD",
+            "definition": "Federal taxable earnings after exclusions; not gross cash wages."
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "SEMANTIC_UNRESOLVED"
+  },
+  {
+    "id": "extra-column",
+    "csv": "Staff Key,Status at cutoff,Work postal,Pay cadence,Cash wages YTD,EE tax withheld YTD,EE cash cuts YTD,Take home YTD,Employer contribution YTD\nSYN-001,Active,CA,Biweekly,5000.00,1000.00,200.00,3800.00,25.00\nSYN-002,Terminated,NY,Monthly,4000.00,800.00,100.00,3100.00,25.00\n",
+    "envelope": {
+      "contract_version": "0.2",
+      "synthetic": true,
+      "source": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "report_id": "SYN-REPORT-ALPHA-01",
+        "file_name": "extra-column.csv",
+        "money_format": "usd_decimal",
+        "columns": [
+          {
+            "header": "Staff Key",
+            "definition": "Stable fictional individual ID"
+          },
+          {
+            "header": "Status at cutoff",
+            "definition": "Employment status as of cutoff"
+          },
+          {
+            "header": "Work postal",
+            "definition": "Single declared work state at cutoff"
+          },
+          {
+            "header": "Pay cadence",
+            "definition": "Payroll frequency at cutoff"
+          },
+          {
+            "header": "Cash wages YTD",
+            "definition": "Cash gross earnings paid by check date in scope"
+          },
+          {
+            "header": "EE tax withheld YTD",
+            "definition": "Employee-side tax withholding only; not employer tax"
+          },
+          {
+            "header": "EE cash cuts YTD",
+            "definition": "Employee non-tax cash deductions; not employer contributions"
+          },
+          {
+            "header": "Take home YTD",
+            "definition": "Net cash wages in scope"
+          },
+          {
+            "header": "Employer contribution YTD",
+            "definition": "Separate employer-funded contribution, not deducted from employee cash pay."
+          }
+        ]
+      },
+      "controls": {
+        "scope": {
+          "entity_id": "SYN-CO-ALPHA",
+          "tax_year": 2026,
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "basis": "check_date",
+          "currency": "USD",
+          "granularity": "employee_ytd_summary",
+          "population": "all_paid_employees",
+          "profile": "simple_cash_v1"
+        },
+        "evidence_id": "SYN-CONTROL-ALPHA-01",
+        "provenance": "Hand-authored fictional independent control statement; specified expected balances before creating source CSV.",
+        "employees": [
+          {
+            "employee_id": "SYN-001",
+            "employment_status": "active",
+            "work_state": "CA",
+            "pay_frequency": "biweekly",
+            "ytd_gross": 500000,
+            "ytd_employee_tax": 100000,
+            "ytd_deductions": 20000,
+            "ytd_net": 380000
+          },
+          {
+            "employee_id": "SYN-002",
+            "employment_status": "terminated",
+            "work_state": "NY",
+            "pay_frequency": "monthly",
+            "ytd_gross": 400000,
+            "ytd_employee_tax": 80000,
+            "ytd_deductions": 10000,
+            "ytd_net": 310000
+          }
+        ],
+        "aggregate": {
+          "employee_count": 2,
+          "ytd_gross": 900000,
+          "ytd_employee_tax": 180000,
+          "ytd_deductions": 30000,
+          "ytd_net": 690000
+        }
+      }
+    },
+    "expected": "UNRESOLVED_COLUMN"
+  }
+]

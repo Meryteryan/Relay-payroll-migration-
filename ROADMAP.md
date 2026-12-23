@@ -2,7 +2,7 @@
 
 **Goal:** Determine whether AI-assisted field mapping and deterministic validation can reduce the effort of payroll migration without compromising correctness or human oversight.
 
-**Current focus:** Phase 2 — technical feasibility and architecture. Initial desk research and narrow experiment scope approved for progression; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel ([#5](https://github.com/Meryteryan/Relay-payroll-migration-/issues/5)). [Phase 2 design](docs/architecture/README.md) drafted and structurally checked; review before implementation. Competitive overlap and actual labor savings remain unresolved. No product audit or live provider testing.
+**Current focus:** Phase 3 — synthetic MVP implemented and deterministic tests pass; browser smoke and live metadata-only model trial remain pending before Phase 4. [Standalone app](relay-v02.html) · [MVP instructions](v02/README.md) · [Development verification](docs/experiments/phase-3-development-verification.md). [Phase 2 architecture](docs/architecture/README.md) approved for development. [Practitioner discovery](docs/research/practitioner-discovery.md) continues in parallel; competing tools, real labor savings and market demand are unverified.
 
 ## Phase tracker
 
@@ -28,7 +28,9 @@ Timing is a proposed sequence, not a commitment. The [Issues tracker](https://gi
 | [Experiments](docs/experiments/README.md) | Test fixtures, benchmarks, results and repeatable evaluations |
 | [Decision log](docs/decisions.md) | Decisions, evidence, trade-offs and questions to resolve |
 | [Research agent](docs/research-agent.md) | Investigation instructions, guardrails and original experiment plan |
-| [Prototype](index.html) | Offline browser-based synthetic-data baseline |
+| [Original prototype](index.html) | Offline browser-based baseline preserved |
+| [Relay v0.2](relay-v02.html) | Standalone synthetic mapping and keyed reconciliation MVP |
+| [MVP guide](v02/README.md) | Setup, safety boundaries and development verification |
 | [Automated tests](tests/validation.test.cjs) | Deterministic validation regression checks |
 
 ## How we work
