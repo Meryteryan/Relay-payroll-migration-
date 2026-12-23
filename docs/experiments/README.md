@@ -1,6 +1,14 @@
 # Experiments & benchmark results
 
-**Planned phase:** [#4](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4); synthetic fixtures begin during Phase 2 and model evaluation starts after Phase 3.
+**Active phase:** [#4](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4). Candidate holdout material prepared; human label review and freeze pending. No benchmark scores or timings yet.
+
+## Phase 4 working documents
+
+- [Benchmark protocol](phase-4/protocol.md) — frozen-design proposal, controls, metrics, timing and limitations.
+- [Download offline candidate case pack](../../benchmark-case-pack.html) — participant inputs only; open locally.
+- [Reviewer checklist](phase-4/reviewer-checklist.md) · [label review log](phase-4/label-review.csv) · [trial log template](phase-4/trial-log.csv).
+- [Candidate file hashes](../../fixtures/benchmark-v1/manifest.json) — not yet frozen for scoring.
+- [Phase 3 verified development results](phase-3-development-verification.md) (excluded from benchmark).
 
 ## Pre-registered design
 

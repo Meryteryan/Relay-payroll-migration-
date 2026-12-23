@@ -15,6 +15,8 @@ Record consequential choices here, with the evidence and conditions that could c
 
 | 2026-12-22 | Implement v0.2 offline: preserve root prototype; use separate core and standalone HTML | Narrow experiment supports deterministic keyed and aggregate checks, metadata-only model proposal handoff, explicit attestations and fail-closed exports without live provider access. No AI performance claim; 38 development tests pass, UI smoke remains unverified. | Review browser smoke, actual model response and holdout benchmark. [MVP guide](../v02/README.md). |
 
+| 2026-12-22 | Start Phase 4 with 12 new fictional schema families and paired clean/challenge candidates; separate participant inputs and author-side answer key | Same-author, engine-informed candidate data cannot be called independent human-labeled holdouts. Review labels and freeze hashes first; use an independent reviewer and separate timed participant when possible. [Protocol](experiments/phase-4/protocol.md). | After human label review, independent new families and browser readiness. |
+
 ## New decision template
 
 - Date and identifier:
