@@ -14,7 +14,7 @@ def test_app(page, uri):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(uri)
-    page.locator("#loadFixture").click()
+    page.locator("#quickClean").click()
     page.wait_for_selector("#mapPanel", state="visible")
     assert page.locator("#mappingStat").inner_text() == "8/8"
     for key in ATTEST:
@@ -28,8 +28,7 @@ def test_app(page, uri):
     assert packet["status"] == "READY_FOR_REVIEW"
     assert len(packet["normalized_rows"]) == 2
 
-    page.locator("#fixture").select_option("offset")
-    page.locator("#loadFixture").click()
+    page.locator("#quickOffset").click()
     page.wait_for_selector("#mapPanel", state="visible")
     for key in ATTEST:
         page.locator("#" + key).check()
@@ -43,8 +42,7 @@ def test_app(page, uri):
         page.locator("#downloadDiagnostic").click()
     assert json.loads(Path(capture.value.path()).read_text())["normalized_rows"] is None
 
-    page.locator("#fixture").select_option("unfamiliar")
-    page.locator("#loadFixture").click()
+    page.locator("#quickUnfamiliar").click()
     page.wait_for_selector("#mapPanel", state="visible")
     page.locator("#clearMap").click()
     page.locator("#modelPanel summary").click()
@@ -63,6 +61,15 @@ def test_app(page, uri):
     assert page.locator("#reviewBadge").inner_text() == "Not confirmed"
     assert page.locator("#downloadReview").is_disabled()
     assert page.locator("#reviewMessage").inner_text() == ""
+    page.locator("#manualMode").check()
+    page.locator("#quickClean").click()
+    page.wait_for_selector("#mapPanel", state="visible")
+    assert page.locator("#mappingStat").inner_text() == "0/8"
+    assert page.locator("#rerunRules").is_disabled()
+    assert page.locator("#modelPanel").is_hidden()
+    assert all(x == "" for x in page.locator("#mapRows select").evaluate_all("(sels) => sels.map(s => s.value)"))
+    assert page.locator("#sourcePreview").input_value()
+    assert page.locator("#controlPreview").input_value()
     assert not errors, errors
 
 if __name__ == "__main__":

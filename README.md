@@ -4,7 +4,7 @@ An independent, synthetic-data experiment exploring whether an AI-assisted field
 
 ## Current MVP — Relay v0.2
 
-**[Download the standalone browser lab](relay-v02.html)** (use GitHub's raw/download button, then open the downloaded HTML). No installation or API keys. Use fictional built-in cases to try mapping, employee-keyed reconciliation, and blocked/ready review files. [Instructions and limitations](v02/README.md) · [Development verification](docs/experiments/phase-3-development-verification.md) · [Observed model trial](docs/experiments/phase-3-model-trial.md).
+**[Download the standalone browser lab](relay-v02.html)** (use GitHub's raw/download button, then open the downloaded HTML). No installation or API keys. Choose one-click guided cases for a clean migration, hidden employee discrepancies or metadata-only AI matching. Inspect source/control evidence and try manual-only mode. [Presentation release notes](docs/experiments/presentation-release.md). [Instructions and limitations](v02/README.md) · [Development verification](docs/experiments/phase-3-development-verification.md) · [Observed model trial](docs/experiments/phase-3-model-trial.md).
 
 ## Original prototype quick start
 
@@ -21,7 +21,7 @@ No installation, API keys, payroll provider access or live employee data are nee
 - [Phase tracker — GitHub Issues](https://github.com/Meryteryan/Relay-payroll-migration-/issues)
 - [Decision log](docs/decisions.md)
 
-**Prior design phase:** [Phase 2: Technical feasibility](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2) — [architecture design](docs/architecture/README.md). [Phase 1 research](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1) is complete for the current scope; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel. The v0.2 implementation is now available; [Phase 3 tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues/3) is complete for the manual standalone workflow. The genuine model, clean baseline and blocked offset packets have been reproduced byte-for-byte; approval revocation was observed. [Automated browser smoke and patched visual QA](https://github.com/Meryteryan/Relay-payroll-migration-/issues/6) remain outstanding. [Phase 4 benchmark tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4) is next. Development trials are not benchmark results.
+**Prior design phase:** [Phase 2: Technical feasibility](https://github.com/Meryteryan/Relay-payroll-migration-/issues/2) — [architecture design](docs/architecture/README.md). [Phase 1 research](https://github.com/Meryteryan/Relay-payroll-migration-/issues/1) is complete for the current scope; [practitioner discovery](docs/research/practitioner-discovery.md) runs in parallel. The v0.2 implementation is now available; [Phase 3 tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues/3) is complete for the manual standalone workflow. The genuine model, clean baseline and blocked offset packets have been reproduced byte-for-byte; approval revocation was observed. [Automated browser smoke and patched visual QA](https://github.com/Meryteryan/Relay-payroll-migration-/issues/6) remain outstanding. [Phase 4 benchmark tracker](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4) is next. Development trials are not benchmark results. [Exploratory rule-only capture and pending AI pilot](docs/experiments/phase-4/exploratory/README.md) use unreviewed author-specified candidate labels; no measured human savings.
 
 ## Research
 

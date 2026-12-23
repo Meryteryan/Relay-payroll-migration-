@@ -1,6 +1,6 @@
 # Experiments & benchmark results
 
-**Active phase:** [#4](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4). Candidate holdout material prepared; human label review and freeze pending. No benchmark scores or timings yet.
+**Active phase:** [#4](https://github.com/Meryteryan/Relay-payroll-migration-/issues/4). Candidate holdout material prepared; human label review and freeze pending. No independent benchmark scores or timings yet. A provisional [author-labeled rule-only capture](phase-4/exploratory/README.md) is recorded separately, with pending live model responses.
 
 ## Phase 4 working documents
 
@@ -8,6 +8,7 @@
 - [Download offline candidate case pack](../../benchmark-case-pack.html) — participant inputs only; open locally.
 - [Reviewer checklist](phase-4/reviewer-checklist.md) · [label review log](phase-4/label-review.csv) · [trial log template](phase-4/trial-log.csv).
 - [Candidate file hashes](../../fixtures/benchmark-v1/manifest.json) — not yet frozen for scoring.
+- [Presentation release](presentation-release.md) — refreshed standalone UI and manual arm mode; live browser QA pending.
 - [Phase 3 verified development results](phase-3-development-verification.md) (excluded from benchmark).
 
 ## Pre-registered design
